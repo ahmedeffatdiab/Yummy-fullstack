@@ -1,0 +1,46 @@
+import React from 'react'
+
+const areaList = () => {
+  return (
+    <div>
+      area
+    </div>
+  )
+}
+
+export default areaList
+
+
+
+
+import React from 'react'
+
+const Card = ({ele,index}) => {
+  return (
+    <>
+    <div key={index} className="w-full md:w-1/4 px-2 mb-4">
+       <div className="text-white p-4 rounded shadow group transition-transform cursor-pointer">
+              <div className="relative overflow-hidden">
+                <img src={ele.strMealThumb || ele.strCategoryThumb } className="w-full h-auto" />
+
+                {/* Full-size overlay */}
+                <div className="absolute inset-0 transition-all duration-400 top-full group-hover:top-0 bg-gray-50 opacity-70">
+                  <div className="h-full w-full flex items-start justify-center">
+                    <div className='flex items-center justify-center h-full w-full py-2'>
+                        <div className="text-center p-4 " >
+                            <p className="text-red-900 text-xl font-bold">{ele.strCategory}</p>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+                
+
+              </div>
+            </div>
+    </div>
+    </>
+    
+  )
+}
+
+export default Card
