@@ -3,7 +3,7 @@ import Joi from "joi";
 import React, { useState } from "react";
 import { FaSpinner } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
-import BASE_URL from "../../../config"; 
+
 const Register = () => {
   let [loading, setLoading] = useState(false);
   let [errors, setErrors] = useState({});
@@ -58,7 +58,7 @@ const Register = () => {
 
     try {
       const response = await axios.post(
-        `${BASE_URL}/api/user/register`,
+        `${import.meta.env.VITE_BASE_URL}/api/user/register`,
         form,
         { headers: { "Content-Type": "application/json" } }
       );
