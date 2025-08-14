@@ -4,7 +4,6 @@ import React, { useContext, useState } from 'react';
 import { FaSpinner } from 'react-icons/fa6';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../../Context/AuthContext';
-import BASE_URL from "../../../config"; 
 const Login = () => {
   const { login } = useContext(AuthContext);
   const [error, setError] = useState({});
@@ -61,7 +60,7 @@ const Login = () => {
     }
 
     try {
-      const response = await axios.post(`${BASE_URL}/api/user/login`, trimmedForm, {
+      const response = await axios.post(`${import.meta.env.VITE_BASE_URL}/api/user/login`, trimmedForm, {
         headers: {
           'Content-Type': 'application/json',
         },
