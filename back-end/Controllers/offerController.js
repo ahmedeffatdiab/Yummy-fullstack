@@ -161,8 +161,8 @@ const subcription=async (req, res) => {
       payment_method_types: ['card'],
       line_items: lineItems,
       mode: 'payment',
-      success_url: `http://localhost:5000/api/offer/saveSubscribe?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: 'http://localhost:5000/cancel',
+      success_url: `https://yummy-fullstack-48wj.vercel.app/api/offer/saveSubscribe?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: 'https://yummy-fullstack-53zh.vercel.app/subscription',
       metadata: {
         userId: userId.toString(),
         offerId: data.id,
@@ -217,7 +217,7 @@ const saveSubcription=async(req,res,next)=>{
       expiresIn: "7d",
     });
 
-    return res.redirect(`http://localhost:5173/subscriptionSucess?token=${token}`);
+    return res.redirect(`https://yummy-fullstack-53zh.vercel.app/subscriptionSucess?token=${token}`);
 
   }catch(err){  
     res.status(500).json({ message: 'Server error while saving subscription' });
